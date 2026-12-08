@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Maintenance</title>
+
+    <link rel="stylesheet" href="style.css">
+<!-- Leaflet CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+</head>
+<body>
+<header class="app-header">
+    <h1>Industrial Maintenance</h1>
+    <p>Τεχνική Υποστήριξη &amp; Συντήρηση</p>
+</header>
+<main class="home-screen">
+    <h2>Καλώς ήρθατε</h2>
+    <p>
+        Επιλέξτε μία από τις παρακάτω λειτουργίες
+        για να συνεχίσετε.
+    </p>
+    <nav class="main-menu">
+        <button type="button" id="services-btn">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z"/></svg></span>
+            Υπηρεσίες Συντήρησης
+        </button>
+
+        <button type="button" id="support-btn">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H9l-5 4z"/><path d="M8 8h8M8 12h5"/></svg></span>
+            Αίτημα Υποστήριξης
+        </button>
+
+        <button type="button" id="locations-btn">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            Σημεία Εξυπηρέτησης
+        </button>
+    </nav>
+</main>
+<section id="services-screen" class="services-screen" hidden>
+    <h2>Υπηρεσίες Συντήρησης</h2>
+
+    
+<div class="service-card">
+    <button type="button" id="preventive-btn" class="service-button" aria-expanded="false" aria-controls="preventive-info">
+        Προληπτική Συντήρηση
+    </button>
+
+    <div id="preventive-info" hidden>
+        <p>
+            Η προληπτική συντήρηση περιλαμβάνει
+            προγραμματισμένους ελέγχους και εργασίες
+            συντήρησης του βιομηχανικού εξοπλισμού,
+            με στόχο την πρόληψη βλαβών και τη
+            διασφάλιση της ομαλής λειτουργίας του.
+        </p>
+    </div>
+</div>
+
+<div class="service-card">
+    <button type="button" id="repairs-btn" class="service-button" aria-expanded="false" aria-controls="repairs-info">
+        Επισκευές
+    </button>
+
+    <div id="repairs-info" hidden>
+        <p>
+            Η υπηρεσία επισκευών περιλαμβάνει
+            τον εντοπισμό και την αποκατάσταση
+            βλαβών σε βιομηχανικά μηχανήματα
+            και γραμμές παραγωγής, με στόχο
+            την επαναφορά της ομαλής λειτουργίας
+            του εξοπλισμού.
+        </p>
+    </div>
+</div>
+
+<div class="service-card">
+    <button type="button" id="diagnosis-btn" class="service-button" aria-expanded="false" aria-controls="diagnosis-info">
+        Τεχνική Διάγνωση
+    </button>
+
+    <div id="diagnosis-info" hidden>
+        <p>
+            Η τεχνική διάγνωση περιλαμβάνει
+            τον έλεγχο και την αξιολόγηση της
+            λειτουργίας του βιομηχανικού εξοπλισμού,
+            με στόχο τον εντοπισμό δυσλειτουργιών,
+            τη διερεύνηση των αιτιών τους και
+            την πρόταση κατάλληλων λύσεων.
+        </p>
+    </div>
+</div>
+
+    <button type="button" id="back-services">
+        Επιστροφή στην Αρχική
+    </button>
+</section>
+<!-- Οθόνη αιτήματος υποστήριξης -->
+<section id="support-screen" class="support-screen" hidden>
+    <h2>Αίτημα Τεχνικής Υποστήριξης</h2>
+
+    <form id="support-form">
+        <label for="equipment">
+            Τύπος εξοπλισμού
+        </label>
+        <select id="equipment" name="equipment" required>
+            <option value="">
+                Επιλέξτε τύπο εξοπλισμού
+            </option>
+            <option value="machine">
+                Βιομηχανικό μηχάνημα
+            </option>
+            <option value="production">
+                Γραμμή παραγωγής
+            </option>
+            <option value="other">
+                Άλλος εξοπλισμός
+            </option>
+        </select>
+<label for="problem">
+    Περιγραφή προβλήματος
+</label>
+<textarea
+    id="problem"
+    name="problem"
+    rows="5"
+    placeholder="Περιγράψτε το πρόβλημα του εξοπλισμού"
+    required
+></textarea>
+<label for="priority">
+    Προτεραιότητα
+</label>
+<select id="priority" name="priority" required>
+    <option value="">
+        Επιλέξτε προτεραιότητα
+    </option>
+
+    <option value="low">
+        Χαμηλή
+    </option>
+
+    <option value="medium">
+        Μεσαία
+    </option>
+
+    <option value="high">
+        Υψηλή
+    </option>
+</select>
+<h3 class="contact-title">
+    Στοιχεία Επικοινωνίας
+</h3>
+<label for="fullname">
+    Ονοματεπώνυμο
+</label>
+<input
+    type="text"
+    id="fullname"
+    name="fullname"
+    placeholder="Εισάγετε το ονοματεπώνυμό σας"
+    autocomplete="name"
+    required
+>
+<label for="email">
+    Email
+</label>
+<input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Εισάγετε το email σας"
+    autocomplete="email"
+    required
+>
+<label for="phone">
+    Τηλέφωνο
+</label>
+<input
+    type="tel"
+    id="phone"
+    name="phone"
+    placeholder="Εισάγετε 10 ψηφία"
+    autocomplete="tel"
+    inputmode="numeric"
+    pattern="[0-9]{10}"
+    maxlength="10"
+    title="Το τηλέφωνο πρέπει να περιέχει ακριβώς 10 ψηφία"
+    required
+>
+<button type="submit" id="submit-support">
+    Υποβολή Αιτήματος
+</button>
+    </form>
+<button type="button" id="back-support">
+    Επιστροφή στην Αρχική
+</button>
+</section>
+<!-- Οθόνη επιτυχούς υποβολής -->
+<section id="success-screen" class="success-screen" hidden>
+    <div class="success-icon">✓</div>
+    <h2>Επιτυχής Υποβολή!</h2>
+    <p>
+        Το αίτημά σας καταχωρήθηκε επιτυχώς.
+    </p>
+    <p>
+        Η ομάδα τεχνικής υποστήριξης
+        θα επικοινωνήσει μαζί σας.
+    </p>
+    <button type="button" id="back-success">
+        Επιστροφή στην Αρχική
+    </button>
+</section>
+<!-- Οθόνη σημείων εξυπηρέτησης -->
+<section id="locations-screen" class="locations-screen" hidden>
+    <h2>Σημεία Εξυπηρέτησης</h2>
+    <p>
+        Εντοπίστε τα διαθέσιμα κέντρα τεχνικής
+        εξυπηρέτησης στον χάρτη.
+    </p>
+    <!-- Εδώ θα εμφανιστεί ο διαδραστικός χάρτης -->
+    <div id="map"></div>
+<!-- Κάρτες κέντρων εξυπηρέτησης -->
+<div class="location-card">
+    <h3>Κέντρο Τεχνικής Εξυπηρέτησης 1</h3>
+    <p>Λεωφόρος Κηφισίας 100, Αθήνα</p>
+</div>
+<div class="location-card">
+    <h3>Κέντρο Τεχνικής Εξυπηρέτησης 2</h3>
+    <p>Λεωφόρος Αθηνών 150, Αθήνα</p>
+</div>
+    <button type="button" id="back-locations">
+        Επιστροφή στην Αρχική
+    </button>
+</section>
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
