@@ -84,6 +84,9 @@ const marker1 = L.marker([37.993541155685975, 23.76727096162557]).addTo(map);
 marker1.bindPopup(`
     <strong>Κέντρο Τεχνικής Εξυπηρέτησης</strong>
     <p>Λεωφόρος Κηφισίας 100, Αθήνα</p>
+    <button type="button" onclick="openSupportFromMap()">
+        Αίτημα Υποστήριξης
+    </button>
 `);
 
 /* Δεύτερο κέντρο τεχνικής εξυπηρέτησης */
@@ -92,6 +95,9 @@ const marker2 = L.marker([37.99507391518793, 23.698227951705306]).addTo(map);
 marker2.bindPopup(`
     <strong>Κέντρο Τεχνικής Εξυπηρέτησης</strong>
     <p>Λεωφόρος Αθηνών 150, Αθήνα</p>
+    <button type="button" onclick="openSupportFromMap()">
+        Αίτημα Υποστήριξης
+    </button>
 `);
 
 /* Αυτόματη εμφάνιση και των δύο κέντρων */
@@ -179,3 +185,14 @@ document.querySelectorAll('.service-button').forEach(function(button) {
         });
     });
 });
+
+/* Μετάβαση από τον χάρτη στη φόρμα υποστήριξης */
+function openSupportFromMap() {
+    map.closePopup();
+    locationsScreen.hidden = true;
+    homeScreen.hidden = true;
+    servicesScreen.hidden = true;
+    supportScreen.hidden = false;
+
+    window.scrollTo(0, 0);
+}
